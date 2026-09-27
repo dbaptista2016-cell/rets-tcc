@@ -25,6 +25,14 @@ function buscar_usuario(int $id): ?array
     return $st->fetch() ?: null;
 }
 
+/** Cadastra um usuário guardando só o hash bcrypt da senha (RNF08). */
+function criar_usuario(string $nome, string $email, string $senha): int
+{
+    db()->prepare('INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)')
+        ->execute([$nome, $email, password_hash($senha, PASSWORD_BCRYPT)]);
+    return (int) db()->lastInsertId();
+}
+
 // ---------- Projetos (RF08) ----------
 
 function listar_projetos(bool $somenteAtivos = false): array
@@ -168,6 +176,21 @@ function salvar_relatorio(?int $id, array $d): int
          VALUES (?, ?, ?, ?, ?, ?, ?)'
     )->execute([...$campos, agora()]);
     return (int) db()->lastInsertId();
+}
+
+/**
+ * Exclui o relatório. Passos e evidências saem junto pelo ON DELETE
+ * CASCADE; os arquivos das evidências são apagados do disco aqui.
+ */
+function excluir_relatorio(int $id): void
+{
+    $arquivos = array_map('caminho_evidencia', listar_evidencias($id));
+    db()->prepare('DELETE FROM relatorios WHERE id = ?')->execute([$id]);
+    foreach ($arquivos as $caminho) {
+        if (is_file($caminho)) {
+            unlink($caminho);
+        }
+    }
 }
 
 // ---------- Passos (RF09, RF10) ----------

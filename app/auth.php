@@ -32,10 +32,15 @@ function fazer_login(string $email, string $senha): bool
     if (!$usuario || !password_verify($senha, $usuario['senha_hash'])) {
         return false;
     }
+    entrar_como((int) $usuario['id']);
+    return true;
+}
+
+function entrar_como(int $usuarioId): void
+{
     // Novo ID de sessão a cada login (evita fixação de sessão).
     session_regenerate_id(true);
-    $_SESSION['usuario_id'] = (int) $usuario['id'];
-    return true;
+    $_SESSION['usuario_id'] = $usuarioId;
 }
 
 function fazer_logout(): void

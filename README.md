@@ -43,7 +43,7 @@ O instalador usa o `root` do MariaDB, sem senha, só para criar o banco e o usu�
 - **E-mail:** `qa@rets.app`
 - **Senha:** `demo1234`
 
-(já vêm preenchidos na tela de login)
+(já vêm preenchidos na tela de login). Também é possível criar uma conta nova em "Criar conta".
 
 ## Stack
 
@@ -61,13 +61,13 @@ Não usa Composer nem npm: basta ter PHP e MySQL/MariaDB.
 
 | Código | Requisito (TCC1) | Onde está no código |
 |---|---|---|
-| RF01 | Cadastro de novos relatórios de bugs técnicos | `public/relatorio_form.php` + `app/repo.php` (`salvar_relatorio`) |
+| RF01 | Cadastro de novos relatórios de bugs técnicos | CRUD completo: criar/editar em `public/relatorio_form.php`, listar em `public/index.php`, ver e excluir em `public/relatorio.php` + `app/repo.php` (`salvar_relatorio`, `excluir_relatorio`) |
 | RF02 | Upload de imagens de evidências de falhas | `public/relatorio.php` (`processar_upload`) |
 | RF03 | Upload de vídeos que demonstrem o erro | `public/relatorio.php` (mesmo `processar_upload`, detecta `video/mp4`) + `public/arquivo.php` (streaming) |
 | RF04 | Compilar dados textuais e mídias em PDF | `app/pdf.php` (`gerar_pdf_relatorio`) |
 | RF05 | Exportação/download do PDF estruturado | `public/exportar_pdf.php` (botão "Exportar PDF" no detalhe do relatório) |
 | RF06 | Filtros de pesquisa para relatórios históricos | `public/index.php` + `app/repo.php` (`listar_relatorios`): título, projeto, severidade, status |
-| RF07 | Autenticar usuário (login/logout) | `app/auth.php` + `public/login.php` / `public/logout.php` |
+| RF07 | Autenticar usuário (cadastro, login/logout) | `app/auth.php` + `public/cadastro.php` / `public/login.php` / `public/logout.php` |
 | RF08 | Gerenciar projetos (criar, editar, desativar) | `public/projetos.php`. Desativar é *soft delete* (`ativo = 0`) |
 | RF09 | Passos de reprodução sequenciais vinculados ao relatório | `public/relatorio.php` (seção "Passos de reprodução") + tabela `passos` |
 | RF10 | Registrar resultado esperado x resultado obtido por passo | Mesma seção: colunas `resultado_esperado` e `resultado_obtido` |
@@ -110,6 +110,7 @@ database/
 lib/fpdf/                 # biblioteca FPDF (licença livre)
 public/                   # raiz do servidor web: só isto fica acessível pelo navegador
   index.php               # lista + filtros (RF06/RF13)
+  cadastro.php            # RF07 (criar conta)
   login.php, logout.php   # RF07
   projetos.php            # RF08
   ambientes.php           # RF11

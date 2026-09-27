@@ -263,6 +263,10 @@ textarea.input { resize: vertical; }
 .login-demo { margin-top: 1.5rem; border-radius: 8px; background: var(--slate-50); padding: .5rem .75rem; font-size: .75rem; color: var(--slate-500); }
 .login-demo strong { color: var(--slate-600); font-weight: 500; }
 .texto-erro { font-size: .875rem; color: var(--vermelho); }
+.login-rodape { margin-top: 1rem; text-align: center; font-size: .875rem; color: var(--slate-500); }
+.login-rodape a { font-weight: 500; color: var(--slate-900); text-decoration: underline; }
+.btn-perigo { border-color: #fecaca; background: #fff; color: var(--vermelho); }
+.btn-perigo:hover { background: #fef2f2; }
 
 /* ---------- Telas pequenas ---------- */
 

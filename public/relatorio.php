@@ -87,6 +87,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erro ? flash('erro', $erro) : flash('sucesso', 'Evidência anexada.');
             break;
 
+        case 'excluir_relatorio':
+            excluir_relatorio($id);
+            flash('sucesso', 'Relatório excluído.');
+            redirecionar('index.php');
+
         case 'remover_evidencia':
             if ($evId = param_int($_POST, 'evidencia_id')) {
                 excluir_evidencia($id, $evId);
@@ -123,6 +128,11 @@ layout_inicio($relatorio['titulo'], 'relatorios');
     <div class="botoes">
         <a href="relatorio_form.php?id=<?= $id ?>" class="btn btn-contorno">Editar</a>
         <a href="exportar_pdf.php?id=<?= $id ?>" class="btn btn-primario">Exportar PDF</a>
+        <form method="post" onsubmit="return confirm('Excluir este relatório, com todos os passos e evidências?');">
+            <?= csrf_campo() ?>
+            <input type="hidden" name="acao" value="excluir_relatorio">
+            <button type="submit" class="btn btn-perigo">Excluir</button>
+        </form>
     </div>
 </div>
 

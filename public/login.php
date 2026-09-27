@@ -52,6 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit" class="btn btn-primario">Entrar</button>
     </form>
 
+    <p class="login-rodape">Não tem conta? <a href="cadastro.php">Criar conta</a></p>
+
     <div class="login-demo">
         <p><strong>Login de demonstração (já preenchido):</strong></p>
         <p><?= e(DEMO_EMAIL) ?> / <?= e(DEMO_SENHA) ?></p>
