@@ -25,7 +25,14 @@ const TIPOS_EVIDENCIA = [
 function config(string $chave): mixed
 {
     static $config = null;
-    $config ??= require __DIR__ . '/config.php';
+    if ($config === null) {
+        $config = require __DIR__ . '/config.php';
+        // Na hospedagem, config.local.php (fora do Git) sobrescreve os valores locais.
+        $local = __DIR__ . '/config.local.php';
+        if (is_file($local)) {
+            $config = array_replace_recursive($config, require $local);
+        }
+    }
     return $config[$chave];
 }
 

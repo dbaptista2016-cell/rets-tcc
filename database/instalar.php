@@ -24,45 +24,58 @@ date_default_timezone_set(config('fuso_horario'));
 $recriar = in_array('--recriar', $argv, true);
 $c = config('db');
 $admin = config('db_admin');
+$nome = $c['nome'];
 
-// Espera o MariaDB subir (útil quando acabou de ser iniciado pelo iniciar.bat).
-$pdoAdmin = null;
-for ($tentativa = 1; $tentativa <= 20; $tentativa++) {
-    try {
-        $pdoAdmin = new PDO("mysql:host={$c['host']};port={$c['porta']};charset=utf8mb4", $admin['usuario'], $admin['senha'], [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        ]);
-        break;
-    } catch (PDOException $e) {
-        if ($tentativa === 20) {
-            fwrite(STDERR, "Não foi possível conectar ao MariaDB em {$c['host']}:{$c['porta']}.\n{$e->getMessage()}\n");
-            exit(1);
+if ($admin !== null) {
+    // Ambiente local: usa o administrador do MariaDB para criar o banco e o usuário.
+    // Espera o MariaDB subir (útil quando acabou de ser iniciado pelo iniciar.bat).
+    $pdoAdmin = null;
+    for ($tentativa = 1; $tentativa <= 20; $tentativa++) {
+        try {
+            $pdoAdmin = new PDO("mysql:host={$c['host']};port={$c['porta']};charset=utf8mb4", $admin['usuario'], $admin['senha'], [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            ]);
+            break;
+        } catch (PDOException $e) {
+            if ($tentativa === 20) {
+                fwrite(STDERR, "Não foi possível conectar ao MariaDB em {$c['host']}:{$c['porta']}.
+{$e->getMessage()}
+");
+                exit(1);
+            }
+            usleep(500_000);
         }
-        usleep(500_000);
+    }
+
+    if ($recriar) {
+        $pdoAdmin->exec("DROP DATABASE IF EXISTS `$nome`");
+    }
+    $pdoAdmin->exec("CREATE DATABASE IF NOT EXISTS `$nome` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+    // Usuário próprio da aplicação, com acesso só ao banco do RETS.
+    $usuario = $pdoAdmin->quote($c['usuario']);
+    $senha = $pdoAdmin->quote($c['senha']);
+    foreach (['localhost', '127.0.0.1'] as $host) {
+        $pdoAdmin->exec("CREATE USER IF NOT EXISTS $usuario@'$host' IDENTIFIED BY $senha");
+        $pdoAdmin->exec("GRANT ALL PRIVILEGES ON `$nome`.* TO $usuario@'$host'");
+    }
+    $pdoAdmin->exec('FLUSH PRIVILEGES');
+} elseif ($recriar) {
+    // Hospedagem: o banco e o usuário foram criados no painel; só as tabelas são recriadas.
+    foreach (['evidencias', 'passos', 'relatorios', 'ambientes', 'projetos', 'usuarios'] as $tabela) {
+        db()->exec("DROP TABLE IF EXISTS `$tabela`");
     }
 }
 
-$nome = $c['nome'];
 if ($recriar) {
-    $pdoAdmin->exec("DROP DATABASE IF EXISTS `$nome`");
     foreach (glob(config('pasta_evidencias') . '/*') as $arquivo) {
         if (is_file($arquivo) && basename($arquivo) !== '.gitkeep') {
             unlink($arquivo);
         }
     }
-    echo "Banco \"$nome\" apagado.\n";
+    echo "Banco \"$nome\" apagado.
+";
 }
-
-$pdoAdmin->exec("CREATE DATABASE IF NOT EXISTS `$nome` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-
-// Usuário próprio da aplicação, com acesso só ao banco do RETS.
-$usuario = $pdoAdmin->quote($c['usuario']);
-$senha = $pdoAdmin->quote($c['senha']);
-foreach (['localhost', '127.0.0.1'] as $host) {
-    $pdoAdmin->exec("CREATE USER IF NOT EXISTS $usuario@'$host' IDENTIFIED BY $senha");
-    $pdoAdmin->exec("GRANT ALL PRIVILEGES ON `$nome`.* TO $usuario@'$host'");
-}
-$pdoAdmin->exec('FLUSH PRIVILEGES');
 
 // Executa o schema.sql comando por comando.
 $sql = (string) preg_replace('/^\s*--.*$/m', '', file_get_contents(__DIR__ . '/schema.sql'));

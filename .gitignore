@@ -1,3 +1,5 @@
 storage/evidencias/*
 !storage/evidencias/.gitkeep
 .vscode/
+
+app/config.local.php
