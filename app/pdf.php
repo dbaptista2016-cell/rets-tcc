@@ -136,14 +136,14 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
             $pdf->SetXY($xTexto, $y + 10);
             $pdf->SetFont('Helvetica', 'B', 9.5);
             $cor([15, 23, 42]);
-            $pdf->MultiCell($largura - $qr - 16, 12, pdf_texto("Vídeo — $legenda"));
+            $pdf->MultiCell($largura - $qr - 16, 12, pdf_texto("Vídeo — $legenda"), 0, 'L');
             $pdf->SetX($xTexto);
             $pdf->SetFont('Helvetica', '', 8.5);
             $cor([90, 100, 120]);
             $pdf->MultiCell($largura - $qr - 16, 11, pdf_texto(sprintf(
                 'Vídeo não pode ser reproduzido dentro do PDF (%s). Assista no sistema pelo link ou pelo QR code (exige login):',
                 formatar_bytes((int) $ev['tamanho_bytes'])
-            )));
+            )), 0, 'L');
             $pdf->SetX($xTexto);
             $pdf->SetFont('Helvetica', 'U', 8.5);
             $cor([29, 78, 216]);
@@ -179,7 +179,7 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
         $pdf->SetX($x);
         $pdf->SetFont('Helvetica', 'I', 8.5);
         $cor([90, 100, 120]);
-        $pdf->MultiCell($largura, 11, pdf_texto($legenda));
+        $pdf->MultiCell($largura, 11, pdf_texto($legenda), 0, 'L');
         $pdf->Ln(10);
     };
 
@@ -190,7 +190,7 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
     $pdf->Ln(4);
     $pdf->SetFont('Helvetica', 'B', 16);
     $cor($escuro);
-    $pdf->MultiCell(0, 20, pdf_texto($relatorio['titulo']));
+    $pdf->MultiCell(0, 20, pdf_texto($relatorio['titulo']), 0, 'L');
     $pdf->Ln(8);
 
     // Quadro de identificação: rótulo/valor em duas colunas.
@@ -253,7 +253,7 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
             $cor($tinta);
             $pdf->Cell($meia - 14, 11, pdf_texto($titulo), 0, 2);
             $pdf->SetFont('Helvetica', '', 9);
-            $pdf->MultiCell($meia - 14, 12, pdf_texto($texto));
+            $pdf->MultiCell($meia - 14, 12, pdf_texto($texto), 0, 'L');
         }
         $pdf->SetY($y + $h + 8);
 
