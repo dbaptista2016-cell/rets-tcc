@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 const SEVERIDADES = ['Baixa', 'Média', 'Alta', 'Crítica'];
 const STATUSES    = ['Pendente', 'Reprovado', 'Corrigido'];
+const STATUS_PASSO = ['Não executado', 'Sucesso', 'Falha', 'Bloqueado'];
 
 // RNF05 — limites de tamanho por tipo de mídia de evidência.
 const LIMITE_IMAGEM_BYTES = 10 * 1024 * 1024;  // 10 MB
@@ -46,6 +47,14 @@ function redirecionar(string $url): never
 {
     header('Location: ' . $url);
     exit;
+}
+
+/** Endereço do sistema (ex.: https://rets-tcc.alwaysdata.net), usado nos links do PDF. */
+function url_base(): string
+{
+    $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    $pasta = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $pasta;
 }
 
 // ---------- CSRF: todo formulário POST leva um token da sessão ----------

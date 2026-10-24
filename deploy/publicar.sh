@@ -24,6 +24,10 @@ git archive --format=tar HEAD | ssh -i "$CHAVE" "$SERVIDOR" '
         [ -e ~/www ] && mv ~/www ~/www.original
         ln -s ~/rets/public ~/www
     fi
+    # Aplica as migrações do banco (database/migrar.php), se o banco já foi configurado.
+    if [ -f ~/rets/app/config.local.php ]; then
+        php ~/rets/database/instalar.php
+    fi
     echo "Publicado em ~/rets."
 '
 echo "Pronto: https://rets-tcc.alwaysdata.net"

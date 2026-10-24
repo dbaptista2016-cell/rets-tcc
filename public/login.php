@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senha = is_string($_POST['senha'] ?? null) ? $_POST['senha'] : '';
 
     if (fazer_login($email, $senha)) {
-        redirecionar('index.php');
+        redirecionar(destino_pos_login());
     }
     $erro = 'E-mail ou senha inválidos.';
 }

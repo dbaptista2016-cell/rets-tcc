@@ -18,6 +18,7 @@ require __DIR__ . '/../app/helpers.php';
 require __DIR__ . '/../app/db.php';
 require __DIR__ . '/../app/repo.php';
 require __DIR__ . '/seed.php';
+require __DIR__ . '/migrar.php';
 
 date_default_timezone_set(config('fuso_horario'));
 
@@ -82,6 +83,7 @@ $sql = (string) preg_replace('/^\s*--.*$/m', '', file_get_contents(__DIR__ . '/s
 foreach (array_filter(array_map('trim', explode(';', $sql))) as $comando) {
     db()->exec($comando);
 }
+migrar_banco();
 echo "Banco \"$nome\" e tabelas prontos.\n";
 
 if (!is_dir(config('pasta_evidencias'))) {

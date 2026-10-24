@@ -2,7 +2,7 @@
 // RF01 — cadastro (e edição) de relatórios de bugs técnicos.
 
 require __DIR__ . '/../app/bootstrap.php';
-exigir_login();
+$usuario = exigir_login();
 
 $id = param_int($_GET, 'id');
 $relatorio = $id ? buscar_relatorio($id) : null;
@@ -14,6 +14,7 @@ if ($id && !$relatorio) {
 $dados = [
     'titulo'      => $relatorio['titulo'] ?? '',
     'descricao'   => $relatorio['descricao'] ?? '',
+    'pre_condicoes' => $relatorio['pre_condicoes'] ?? '',
     'severidade'  => $relatorio['severidade'] ?? 'Média',
     'status'      => $relatorio['status'] ?? 'Pendente',
     'projeto_id'  => (int) ($relatorio['projeto_id'] ?? 0),
@@ -34,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dados = [
         'titulo'      => param_texto($_POST, 'titulo'),
         'descricao'   => param_texto($_POST, 'descricao'),
+        'pre_condicoes' => param_texto($_POST, 'pre_condicoes'),
         'severidade'  => $_POST['severidade'] ?? '',
         'status'      => $_POST['status'] ?? '',
         'projeto_id'  => param_int($_POST, 'projeto_id') ?? 0,
@@ -57,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$erros) {
-        $novoId = salvar_relatorio($id, $dados);
+        $novoId = salvar_relatorio($id, $dados, (int) $usuario['id']);
         flash('sucesso', $id ? 'Relatório atualizado.' : 'Relatório cadastrado.');
         redirecionar("relatorio.php?id=$novoId");
     }
@@ -87,6 +89,11 @@ if (!$projetos || !$ambientes): ?>
         <label class="campo">
             <span>Descrição do erro</span>
             <textarea name="descricao" rows="3" class="input"><?= e($dados['descricao']) ?></textarea>
+        </label>
+
+        <label class="campo">
+            <span>Pré-condições</span>
+            <textarea name="pre_condicoes" rows="2" class="input" placeholder="Ex.: usuário logado como analista; projeto com ao menos um relatório cadastrado"><?= e($dados['pre_condicoes']) ?></textarea>
         </label>
 
         <div class="duas-colunas">

@@ -112,9 +112,10 @@ function excluir_ambiente(int $id): void
  */
 function listar_relatorios(array $filtros = []): array
 {
-    $sql = 'SELECT r.*, p.nome AS projeto_nome
+    $sql = 'SELECT r.*, p.nome AS projeto_nome, u.nome AS autor_nome
               FROM relatorios r
               JOIN projetos p ON p.id = r.projeto_id
+              JOIN usuarios u ON u.id = r.criado_por
              WHERE 1 = 1';
     $args = [];
 
@@ -146,35 +147,41 @@ function contar_relatorios(): int
     return (int) db()->query('SELECT COUNT(*) FROM relatorios')->fetchColumn();
 }
 
-/** Busca o relatório já com os dados do projeto e do ambiente associados. */
+/** Busca o relatório já com os dados do projeto, do ambiente e do autor associados. */
 function buscar_relatorio(int $id): ?array
 {
     $st = db()->prepare(
-        'SELECT r.*, p.nome AS projeto_nome, a.sistema_operacional, a.navegador
+        'SELECT r.*, p.nome AS projeto_nome, a.sistema_operacional, a.navegador,
+                u.nome AS autor_nome, u.email AS autor_email
            FROM relatorios r
            JOIN projetos p  ON p.id = r.projeto_id
            JOIN ambientes a ON a.id = r.ambiente_id
+           JOIN usuarios u  ON u.id = r.criado_por
           WHERE r.id = ?'
     );
     $st->execute([$id]);
     return $st->fetch() ?: null;
 }
 
-function salvar_relatorio(?int $id, array $d): int
+/**
+ * Cria ou atualiza um relatório. O autor ($autorId) só é gravado na
+ * criação: editar não muda quem criou o relatório (criadoPor).
+ */
+function salvar_relatorio(?int $id, array $d, int $autorId): int
 {
-    $campos = [$d['titulo'], $d['descricao'], $d['severidade'], $d['status'], $d['projeto_id'], $d['ambiente_id']];
+    $campos = [$d['titulo'], $d['descricao'], $d['pre_condicoes'], $d['severidade'], $d['status'], $d['projeto_id'], $d['ambiente_id']];
     if ($id) {
         db()->prepare(
             'UPDATE relatorios
-                SET titulo = ?, descricao = ?, severidade = ?, status = ?, projeto_id = ?, ambiente_id = ?
+                SET titulo = ?, descricao = ?, pre_condicoes = ?, severidade = ?, status = ?, projeto_id = ?, ambiente_id = ?
               WHERE id = ?'
         )->execute([...$campos, $id]);
         return $id;
     }
     db()->prepare(
-        'INSERT INTO relatorios (titulo, descricao, severidade, status, projeto_id, ambiente_id, criado_em)
-         VALUES (?, ?, ?, ?, ?, ?, ?)'
-    )->execute([...$campos, agora()]);
+        'INSERT INTO relatorios (titulo, descricao, pre_condicoes, severidade, status, projeto_id, ambiente_id, criado_por, criado_em)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    )->execute([...$campos, $autorId, agora()]);
     return (int) db()->lastInsertId();
 }
 
@@ -202,15 +209,31 @@ function listar_passos(int $relatorioId): array
     return $st->fetchAll();
 }
 
-function adicionar_passo(int $relatorioId, string $acao, string $esperado, string $obtido): void
+function adicionar_passo(int $relatorioId, string $acao, string $esperado, string $obtido, string $status = 'Não executado'): int
 {
     $st = db()->prepare('SELECT COALESCE(MAX(numero), 0) + 1 FROM passos WHERE relatorio_id = ?');
     $st->execute([$relatorioId]);
     $numero = (int) $st->fetchColumn();
 
     db()->prepare(
-        'INSERT INTO passos (relatorio_id, numero, acao, resultado_esperado, resultado_obtido) VALUES (?, ?, ?, ?, ?)'
-    )->execute([$relatorioId, $numero, $acao, $esperado, $obtido]);
+        'INSERT INTO passos (relatorio_id, numero, acao, resultado_esperado, resultado_obtido, status) VALUES (?, ?, ?, ?, ?, ?)'
+    )->execute([$relatorioId, $numero, $acao, $esperado, $obtido, $status]);
+    return (int) db()->lastInsertId();
+}
+
+/** Muda o status de execução do passo (Não executado, Sucesso, Falha, Bloqueado). */
+function definir_status_passo(int $relatorioId, int $passoId, string $status): void
+{
+    db()->prepare('UPDATE passos SET status = ? WHERE id = ? AND relatorio_id = ?')
+        ->execute([$status, $passoId, $relatorioId]);
+}
+
+/** Confere se o passo pertence ao relatório (usado antes de ligar uma evidência a ele). */
+function passo_do_relatorio(int $relatorioId, int $passoId): bool
+{
+    $st = db()->prepare('SELECT COUNT(*) FROM passos WHERE id = ? AND relatorio_id = ?');
+    $st->execute([$passoId, $relatorioId]);
+    return (int) $st->fetchColumn() > 0;
 }
 
 /** Remove um passo e renumera os seguintes, mantendo a sequência 1, 2, 3… */
@@ -229,7 +252,7 @@ function excluir_passo(int $relatorioId, int $passoId): void
     $pdo->commit();
 }
 
-// ---------- Evidencias (RF02, RF03, RF12) ----------
+// ---------- Evidencias (RF02, RF03, RF12; AnexoPasso) ----------
 
 function listar_evidencias(int $relatorioId): array
 {
@@ -250,12 +273,26 @@ function caminho_evidencia(array $evidencia): string
     return config('pasta_evidencias') . '/' . $evidencia['arquivo'];
 }
 
-function salvar_evidencia(int $relatorioId, string $tipo, string $legenda, string $nomeOriginal, string $mime, string $arquivo, int $tamanho): void
+/** $passoId null = evidência geral do relatório; com valor = anexada àquele passo. */
+function salvar_evidencia(int $relatorioId, ?int $passoId, string $tipo, string $legenda, string $nomeOriginal, string $mime, string $arquivo, int $tamanho): void
 {
     db()->prepare(
-        'INSERT INTO evidencias (relatorio_id, tipo, legenda, nome_arquivo, mime_type, arquivo, tamanho_bytes, criado_em)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    )->execute([$relatorioId, $tipo, $legenda, $nomeOriginal, $mime, $arquivo, $tamanho, agora()]);
+        'INSERT INTO evidencias (relatorio_id, passo_id, tipo, legenda, nome_arquivo, mime_type, arquivo, tamanho_bytes, criado_em)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    )->execute([$relatorioId, $passoId, $tipo, $legenda, $nomeOriginal, $mime, $arquivo, $tamanho, agora()]);
+}
+
+/**
+ * Separa as evidências por passo: [passo_id => [evidências]], com as
+ * evidências gerais (sem passo) na chave 0.
+ */
+function agrupar_evidencias_por_passo(array $evidencias): array
+{
+    $grupos = [];
+    foreach ($evidencias as $ev) {
+        $grupos[(int) ($ev['passo_id'] ?? 0)][] = $ev;
+    }
+    return $grupos;
 }
 
 /** Apaga o registro e também o arquivo gravado em disco. */

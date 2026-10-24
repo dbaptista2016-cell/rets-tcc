@@ -12,5 +12,17 @@ if (!$relatorio) {
     exit('Relatório não encontrado.');
 }
 
-$pdf = gerar_pdf_relatorio($relatorio, listar_passos($id), listar_evidencias($id));
-$pdf->Output('D', 'relatorio-' . slug($relatorio['titulo']) . '.pdf');
+$inicio = hrtime(true);
+$pdf = gerar_pdf_relatorio($relatorio, listar_passos($id), listar_evidencias($id), url_base());
+$conteudo = $pdf->Output('S');
+$ms = (hrtime(true) - $inicio) / 1e6;
+
+// RNF06 — tempo de geração e pico de memória, visíveis nas ferramentas do
+// navegador (aba Rede) e usados na medição do TCC.
+header(sprintf('Server-Timing: pdf;dur=%.0f;desc="Geracao do PDF"', $ms));
+header('X-RETS-Memoria-Pico: ' . round(memory_get_peak_usage(true) / 1048576, 1) . ' MB');
+header('Content-Type: application/pdf');
+header('Content-Disposition: attachment; filename="relatorio-' . slug($relatorio['titulo']) . '.pdf"');
+header('Content-Length: ' . strlen($conteudo));
+header('Cache-Control: private, max-age=0, must-revalidate');
+echo $conteudo;

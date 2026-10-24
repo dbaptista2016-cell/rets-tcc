@@ -16,14 +16,30 @@ function usuario_atual(): ?array
     return $usuario;
 }
 
-/** Coloque no topo das páginas que exigem login. */
+/**
+ * Coloque no topo das páginas que exigem login. Quem não está logado vai
+ * para o login e, depois de entrar, volta para o endereço que tentou abrir
+ * (ex.: o link de um vídeo no PDF).
+ */
 function exigir_login(): array
 {
     $usuario = usuario_atual();
     if (!$usuario) {
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            $_SESSION['voltar_para'] = $_SERVER['REQUEST_URI'] ?? '';
+        }
         redirecionar('login.php');
     }
     return $usuario;
+}
+
+/** Endereço para onde ir depois do login: só caminhos do próprio site. */
+function destino_pos_login(): string
+{
+    $destino = $_SESSION['voltar_para'] ?? '';
+    unset($_SESSION['voltar_para']);
+    $valido = is_string($destino) && preg_match('#^/(?![/\\\\])#', $destino);
+    return $valido ? $destino : 'index.php';
 }
 
 function fazer_login(string $email, string $senha): bool
