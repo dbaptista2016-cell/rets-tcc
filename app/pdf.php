@@ -4,8 +4,9 @@
 // e status; descrição e pré-condições; passos com status, resultado
 // esperado x obtido e, logo abaixo de cada passo, as evidências anexadas
 // a ele (com legenda); por fim as evidências gerais do relatório.
-// RNF06 — imagens são reduzidas (GD) antes de entrar no PDF para manter a
-// geração rápida mesmo com várias evidências.
+// RNF06 — as imagens entram no PDF pela versão reduzida (JPEG de até 900px)
+// gerada no upload (app/imagens.php), o que mantém a geração rápida mesmo
+// com várias evidências em alta resolução.
 // Vídeo não roda dentro de PDF: ele entra como um bloco com nome, legenda,
 // link para o vídeo no sistema (exige login) e um QR code com o mesmo link,
 // para quem estiver com o PDF impresso abrir pelo celular.
@@ -16,7 +17,6 @@ require_once __DIR__ . '/../lib/fpdf/fpdf.php';
 require_once __DIR__ . '/../lib/qrcode/qrcode.php';
 
 const PDF_MARGEM = 48;
-const PDF_MAX_LARGURA_IMG = 900;
 const PDF_ALTURA_MAX_IMG = 330; // em pt: até ~2 evidências por página
 
 const PDF_COR_STATUS_PASSO = [
@@ -35,39 +35,6 @@ function pdf_texto(?string $texto): string
 {
     $texto = strtr($texto ?? '', ['→' => '->', '←' => '<-', '⇒' => '=>', '⇐' => '<=']);
     return mb_convert_encoding($texto, 'Windows-1252', 'UTF-8');
-}
-
-/** Redimensiona a imagem para no máx. 900px de largura e salva um JPEG temporário. */
-function pdf_preparar_imagem(string $caminho): ?array
-{
-    $info = @getimagesize($caminho);
-    if (!$info) {
-        return null;
-    }
-    $origem = match ($info[2]) {
-        IMAGETYPE_PNG  => @imagecreatefrompng($caminho),
-        IMAGETYPE_JPEG => @imagecreatefromjpeg($caminho),
-        default        => false,
-    };
-    if (!$origem) {
-        return null;
-    }
-
-    [$w, $h] = $info;
-    $escala = min(1, PDF_MAX_LARGURA_IMG / $w);
-    $nw = (int) round($w * $escala);
-    $nh = (int) round($h * $escala);
-
-    $destino = imagecreatetruecolor($nw, $nh);
-    imagefill($destino, 0, 0, imagecolorallocate($destino, 255, 255, 255)); // fundo p/ PNG transparente
-    imagecopyresampled($destino, $origem, 0, 0, 0, 0, $nw, $nh, $w, $h);
-
-    $temporario = sys_get_temp_dir() . '/rets_' . bin2hex(random_bytes(8)) . '.jpg';
-    imagejpeg($destino, $temporario, 82);
-    imagedestroy($origem);
-    imagedestroy($destino);
-
-    return ['arquivo' => $temporario, 'w' => $nw, 'h' => $nh];
 }
 
 /** FPDF com rodapé (data de geração e "página X de Y") em todas as páginas. */
@@ -185,7 +152,7 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
             return;
         }
 
-        $img = pdf_preparar_imagem(caminho_evidencia($ev));
+        $img = versao_pdf_da_imagem($ev);
         if (!$img) {
             $pdf->SetX($x);
             $pdf->SetFont('Helvetica', 'I', 9);
@@ -207,7 +174,6 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
         $pdf->SetDrawColor(203, 213, 225);
         $pdf->Image($img['arquivo'], $x, $pdf->GetY(), $w, $h, 'JPG');
         $pdf->Rect($x, $pdf->GetY(), $w, $h);
-        unlink($img['arquivo']);
         $pdf->SetY($pdf->GetY() + $h + 4);
 
         $pdf->SetX($x);

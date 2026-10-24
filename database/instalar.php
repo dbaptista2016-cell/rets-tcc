@@ -17,6 +17,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/../app/helpers.php';
 require __DIR__ . '/../app/db.php';
 require __DIR__ . '/../app/repo.php';
+require __DIR__ . '/../app/imagens.php';
 require __DIR__ . '/seed.php';
 require __DIR__ . '/migrar.php';
 

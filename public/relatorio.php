@@ -55,6 +55,11 @@ function processar_upload(int $relatorioId, ?int $passoId, array $arquivo, strin
         return 'Não foi possível gravar o arquivo no servidor.';
     }
 
+    // RNF06: a versão reduzida para o PDF é gerada uma vez, aqui, e não a cada exportação.
+    if ($tipo === 'imagem') {
+        gerar_versao_pdf($nomeGravado);
+    }
+
     $nomeOriginal = mb_substr(basename((string) $arquivo['name']), 0, 255);
     salvar_evidencia($relatorioId, $passoId, $tipo, mb_substr($legenda, 0, 255), $nomeOriginal, $mime, $nomeGravado, (int) $arquivo['size']);
     return null;

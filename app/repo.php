@@ -191,12 +191,10 @@ function salvar_relatorio(?int $id, array $d, int $autorId): int
  */
 function excluir_relatorio(int $id): void
 {
-    $arquivos = array_map('caminho_evidencia', listar_evidencias($id));
+    $evidencias = listar_evidencias($id);
     db()->prepare('DELETE FROM relatorios WHERE id = ?')->execute([$id]);
-    foreach ($arquivos as $caminho) {
-        if (is_file($caminho)) {
-            unlink($caminho);
-        }
+    foreach ($evidencias as $ev) {
+        apagar_arquivos_evidencia($ev);
     }
 }
 
@@ -273,6 +271,16 @@ function caminho_evidencia(array $evidencia): string
     return config('pasta_evidencias') . '/' . $evidencia['arquivo'];
 }
 
+/** Apaga do disco o arquivo enviado e a versão reduzida usada no PDF. */
+function apagar_arquivos_evidencia(array $evidencia): void
+{
+    foreach ([caminho_evidencia($evidencia), caminho_versao_pdf($evidencia['arquivo'])] as $caminho) {
+        if (is_file($caminho)) {
+            unlink($caminho);
+        }
+    }
+}
+
 /** $passoId null = evidência geral do relatório; com valor = anexada àquele passo. */
 function salvar_evidencia(int $relatorioId, ?int $passoId, string $tipo, string $legenda, string $nomeOriginal, string $mime, string $arquivo, int $tamanho): void
 {
@@ -303,8 +311,5 @@ function excluir_evidencia(int $relatorioId, int $id): void
         return;
     }
     db()->prepare('DELETE FROM evidencias WHERE id = ?')->execute([$id]);
-    $caminho = caminho_evidencia($ev);
-    if (is_file($caminho)) {
-        unlink($caminho);
-    }
+    apagar_arquivos_evidencia($ev);
 }
