@@ -13,8 +13,14 @@ const LIMITE_IMAGEM_BYTES = 10 * 1024 * 1024;  // 10 MB
 const LIMITE_VIDEO_BYTES  = 100 * 1024 * 1024; // 100 MB
 
 // Usuário de demonstração criado pelo instalador (database/seed.php).
+// Só é usado na instalação local; não aparece mais na tela de login.
 const DEMO_EMAIL = 'qa@rets.app';
 const DEMO_SENHA = 'demo1234';
+
+// Cadastro público pela tela de login. Desligado para a validação com os
+// analistas de QA: sem perfis, todo usuário vê todos os relatórios, então as
+// contas passam a ser criadas pelo administrador (database/criar_usuario.php).
+const CADASTRO_ABERTO = false;
 
 // Tipos de arquivo aceitos como evidência (RF02/RF03).
 const TIPOS_EVIDENCIA = [

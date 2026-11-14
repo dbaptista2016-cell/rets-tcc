@@ -43,7 +43,7 @@ function processar_upload(int $relatorioId, ?int $passoId, array $arquivo, strin
     $limite = $tipo === 'video' ? LIMITE_VIDEO_BYTES : LIMITE_IMAGEM_BYTES;
     if ($arquivo['size'] > $limite) {
         return sprintf(
-            'Arquivo muito grande (%s). Limite para %s: %s (RNF05).',
+            'Arquivo muito grande (%s). Limite para %s: %s.',
             formatar_bytes($arquivo['size']),
             $tipo === 'video' ? 'vídeo' : 'imagem',
             formatar_bytes($limite)
@@ -217,7 +217,7 @@ layout_inicio($relatorio['titulo'], 'relatorios');
                 </div>
                 <div class="duas-colunas">
                     <p class="resultado resultado-esperado"><strong>Esperado:</strong> <?= e($p['resultado_esperado'] ?: '—') ?></p>
-                    <p class="resultado resultado-obtido"><strong>Obtido:</strong> <?= e($p['resultado_obtido'] ?: '—') ?></p>
+                    <p class="resultado resultado-obtido status-<?= e(slug($p['status'])) ?>"><strong>Obtido:</strong> <?= e($p['resultado_obtido'] ?: '—') ?></p>
                 </div>
                 <?php if (!empty($evidenciasPorPasso[(int) $p['id']])): ?>
                     <div class="grade-cards passo-evidencias">
@@ -270,7 +270,7 @@ layout_inicio($relatorio['titulo'], 'relatorios');
             <input type="file" name="arquivo" required accept="image/png,image/jpeg,video/mp4" class="input-arquivo">
             <button type="submit" class="btn btn-primario">Enviar</button>
         </div>
-        <p class="dica">Imagens (PNG/JPG) até 10 MB, vídeos (MP4) até 100 MB — limites do RNF05.</p>
+        <p class="dica">Imagens (PNG/JPG) até 10 MB, vídeos (MP4) até 100 MB.</p>
     </form>
 </section>
 <?php layout_fim(); ?>

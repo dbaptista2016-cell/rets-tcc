@@ -26,6 +26,14 @@ const PDF_COR_STATUS_PASSO = [
     'Bloqueado'     => [180, 83, 9],
 ];
 
+// Fundo claro e cor do texto do quadro "Obtido", por status do passo.
+const PDF_COR_OBTIDO = [
+    'Não executado' => [[241, 245, 249], [71, 85, 105]],
+    'Sucesso'       => [[236, 253, 245], [6, 95, 70]],
+    'Falha'         => [[254, 242, 242], [153, 27, 27]],
+    'Bloqueado'     => [[255, 247, 237], [154, 52, 18]],
+];
+
 /**
  * As fontes padrão do FPDF (Helvetica/Times/Courier) usam a codificação
  * Windows-1252. Convertemos o texto UTF-8 para ela e trocamos antes os
@@ -245,7 +253,10 @@ function gerar_pdf_relatorio(array $relatorio, array $passos, array $evidencias,
         $h = max($alturaTexto($esperado), $alturaTexto($obtido));
         $garantirEspaco($h);
         $y = $pdf->GetY();
-        foreach ([[PDF_MARGEM, 'Esperado', $esperado, [236, 253, 245], [6, 95, 70]], [PDF_MARGEM + $meia + 8, 'Obtido', $obtido, [254, 242, 242], [153, 27, 27]]] as [$x, $titulo, $texto, $fundo, $tinta]) {
+        // O quadro "Obtido" usa a cor do status do passo, a mesma do selo:
+        // verde só quando o passo deu Sucesso, vermelho só quando deu Falha.
+        [$fundoObtido, $tintaObtido] = PDF_COR_OBTIDO[$status];
+        foreach ([[PDF_MARGEM, 'Esperado', $esperado, [236, 253, 245], [6, 95, 70]], [PDF_MARGEM + $meia + 8, 'Obtido', $obtido, $fundoObtido, $tintaObtido]] as [$x, $titulo, $texto, $fundo, $tinta]) {
             $pdf->SetFillColor(...$fundo);
             $pdf->Rect($x, $y, $meia, $h, 'F');
             $pdf->SetXY($x + 7, $y + 5);

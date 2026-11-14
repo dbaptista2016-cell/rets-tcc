@@ -234,7 +234,8 @@ textarea.input { resize: vertical; }
 .passo-acao { font-size: .875rem; font-weight: 500; color: var(--slate-900); }
 .resultado { border-radius: 8px; padding: .5rem .75rem; font-size: .75rem; }
 .resultado-esperado { background: #ecfdf5; color: #065f46; }
-.resultado-obtido { background: #fef2f2; color: #991b1b; }
+/* O "Obtido" acompanha o status do passo (classes status-* abaixo); neutro quando não executado. */
+.resultado-obtido { background: var(--slate-50); color: var(--slate-600); }
 .passo-controles { display: flex; flex-shrink: 0; align-items: center; gap: .75rem; }
 .input-pequeno { width: auto; padding: .25rem .5rem; font-size: .75rem; font-weight: 600; }
 .status-sucesso { background: #ecfdf5; color: #047857; }
@@ -267,8 +268,6 @@ textarea.input { resize: vertical; }
 .login-marca { font-size: 1.5rem; font-weight: 700; color: var(--slate-900); }
 .login-sub { margin: .25rem 0 1.5rem; font-size: .875rem; color: var(--slate-500); }
 .login-card .btn { margin-top: .5rem; }
-.login-demo { margin-top: 1.5rem; border-radius: 8px; background: var(--slate-50); padding: .5rem .75rem; font-size: .75rem; color: var(--slate-500); }
-.login-demo strong { color: var(--slate-600); font-weight: 500; }
 .texto-erro { font-size: .875rem; color: var(--vermelho); }
 .login-rodape { margin-top: 1rem; text-align: center; font-size: .875rem; color: var(--slate-500); }
 .login-rodape a { font-weight: 500; color: var(--slate-900); text-decoration: underline; }

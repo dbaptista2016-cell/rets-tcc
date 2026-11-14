@@ -7,7 +7,7 @@ if (usuario_atual()) {
     redirecionar('index.php');
 }
 
-$email = DEMO_EMAIL;
+$email = '';
 $erro = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </label>
         <label class="campo">
             <span>Senha</span>
-            <input type="password" name="senha" required value="<?= $erro ? '' : e(DEMO_SENHA) ?>" class="input">
+            <input type="password" name="senha" required class="input">
         </label>
 
         <?php if ($erro): ?>
@@ -52,12 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit" class="btn btn-primario">Entrar</button>
     </form>
 
-    <p class="login-rodape">Não tem conta? <a href="cadastro.php">Criar conta</a></p>
-
-    <div class="login-demo">
-        <p><strong>Login de demonstração (já preenchido):</strong></p>
-        <p><?= e(DEMO_EMAIL) ?> / <?= e(DEMO_SENHA) ?></p>
-    </div>
+    <?php if (CADASTRO_ABERTO): ?>
+        <p class="login-rodape">Não tem conta? <a href="cadastro.php">Criar conta</a></p>
+    <?php else: ?>
+        <p class="login-rodape">Não tem conta? Peça o acesso ao administrador do sistema.</p>
+    <?php endif; ?>
 </div>
 </body>
 </html>

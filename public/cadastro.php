@@ -7,6 +7,11 @@ if (usuario_atual()) {
     redirecionar('index.php');
 }
 
+// Com o cadastro público desligado, a tela não atende nem GET nem POST.
+if (!CADASTRO_ABERTO) {
+    redirecionar('login.php');
+}
+
 const SENHA_MINIMA = 8;
 
 $nome = '';
