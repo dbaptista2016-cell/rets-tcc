@@ -1,0 +1,48 @@
+{
+ "data": "14/11/2026 13:11",
+ "base": "https://rets-tcc.alwaysdata.net",
+ "navegador": "Firefox 160.0",
+ "passos": [
+  {
+   "passo": "Login",
+   "resultado": "OK",
+   "detalhe": "campos vazios ao abrir: True; depois do login: https://rets-tcc.alwaysdata.net/index.php"
+  },
+  {
+   "passo": "Cadastrar ambiente Windows 11 · Firefox 160",
+   "resultado": "OK",
+   "detalhe": ""
+  },
+  {
+   "passo": "Lista de relatórios",
+   "resultado": "OK",
+   "detalhe": "6 de 6 relat; carregou em 0.25 s"
+  },
+  {
+   "passo": "Imagens das evidências carregadas",
+   "resultado": "OK",
+   "detalhe": "2 de 2"
+  },
+  {
+   "passo": "Vídeo MP4 reproduz no navegador",
+   "resultado": "OK",
+   "detalhe": "canPlayType=maybe; {'altura': 720, 'largura': 1280, 'tempo': 1.48713}"
+  },
+  {
+   "passo": "Exportar PDF",
+   "resultado": "OK",
+   "detalhe": "relatorio-campo-de-legenda-some-no-formulario-de-upload-de-evidencia.pdf (30332 bytes)"
+  },
+  {
+   "passo": "Sair",
+   "resultado": "OK",
+   "detalhe": "https://rets-tcc.alwaysdata.net/login.php"
+  },
+  {
+   "passo": "Evidência sem login vai para o login",
+   "resultado": "OK",
+   "detalhe": "https://rets-tcc.alwaysdata.net/login.php"
+  }
+ ],
+ "aprovado": true
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "execucao": "exec-01",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=133",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=133",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-02",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=137",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=137",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-03",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=141",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=141",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-04",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=145",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=145",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-05",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=149",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=149",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-06",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=153",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=153",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-07",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=157",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=157",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-08",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=161",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=161",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-09",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=165",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=165",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ },
+ {
+  "execucao": "exec-10",
+  "imagens_no_passo_certo": true,
+  "qr_decodificado": "https://rets-tcc.alwaysdata.net/arquivo.php?id=169",
+  "link_do_video": "https://rets-tcc.alwaysdata.net/arquivo.php?id=169",
+  "qr_igual_ao_link": true,
+  "secoes_faltando": [],
+  "ordem_igual_a_esperada": true
+ }
+]

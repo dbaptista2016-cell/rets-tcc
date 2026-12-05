@@ -1,0 +1,33 @@
+{
+ "data": "14/11/2026 13:10",
+ "base": "https://rets-tcc.alwaysdata.net",
+ "limite_bytes": 104857600,
+ "casos": [
+  {
+   "caso": "perto do limite (deve aceitar)",
+   "arquivo": "video-99mb.mp4",
+   "bytes": 104333312,
+   "MB": 99.5,
+   "resultado": "ACEITO: Evidência anexada.",
+   "tempo_envio_s": 12.2
+  },
+  {
+   "caso": "pouco acima do limite (deve recusar)",
+   "arquivo": "video-101mb.mp4",
+   "bytes": 105906176,
+   "MB": 101.0,
+   "resultado": "RECUSADO: Arquivo muito grande (101,0 MB). Limite para vídeo: 100,0 MB.",
+   "tempo_envio_s": 11.0
+  },
+  {
+   "caso": "acima do limite do servidor, 125 MB (deve recusar)",
+   "arquivo": "video-125mb.mp4",
+   "bytes": 131072000,
+   "MB": 125.0,
+   "resultado": "RECUSADO: Arquivo maior que o limite aceito pelo servidor.",
+   "tempo_envio_s": 15.4
+  }
+ ],
+ "videos_no_relatorio": 1,
+ "relatorio_temporario_apagado": 18
+}

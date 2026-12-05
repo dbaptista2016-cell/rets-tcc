@@ -1,0 +1,55 @@
+{
+ "data": "05/12/2026 11:52",
+ "base": "http://localhost:8000",
+ "commit": "f402b3a",
+ "casos": [
+  {
+   "caso": "CT35",
+   "nome": "RF08: editar e desativar projeto",
+   "aprovado": true,
+   "detalhes": "nome alterado; projeto marcado como \"Desativado\" na lista; some do formulário de novo relatório (RN04) e aparece como \"(desativado)\" só na edição do relatório que já o usava"
+  },
+  {
+   "caso": "CT38",
+   "nome": "Enviar à força o id de um projeto desativado",
+   "aprovado": true,
+   "detalhes": "requisição montada fora da tela com o id do projeto desativado: recusada com \"Selecione um projeto ativo.\", nada gravado"
+  },
+  {
+   "caso": "CT37",
+   "nome": "Campos obrigatórios vazios ou inválidos",
+   "aprovado": true,
+   "detalhes": "relatório: 5 mensagens (Informe o título.; Severidade inválida.; Status inválido.; Selecione um projeto ativo.; Selecione um ambiente.), nada gravado; passo sem ação: recusado; arquivo que não é imagem nem vídeo: recusado"
+  },
+  {
+   "caso": "CT36",
+   "nome": "RF09: remover o passo 2 de 4 e renumerar; destino da evidência ligada a ele",
+   "aprovado": true,
+   "detalhes": "passos depois da remoção: 1:Ação 1 | 2:Ação 3 | 3:Ação 4; a evidência do passo removido não é apagada: fica sem passo (ON DELETE SET NULL) e aparece em \"Evidências gerais\" no PDF"
+  },
+  {
+   "caso": "CT39",
+   "nome": "Cor do resultado obtido para os quatro status (Não executado, Sucesso, Falha, Bloqueado)",
+   "aprovado": true,
+   "detalhes": "caixa do \"Obtido\" de cada passo com a cor do seu status: Não executado RGB(241, 245, 249), Sucesso RGB(236, 253, 245), Falha RGB(254, 242, 242), Bloqueado RGB(255, 247, 237)"
+  },
+  {
+   "caso": "CT40",
+   "nome": "Endereço de retorno após o login (redirecionamento indevido)",
+   "aprovado": true,
+   "detalhes": "pela tela: volta para /relatorio.php?id=1; função destino_pos_login(): /relatorio.php?id=1 -> /relatorio.php?id=1; //exemplo.com/ -> index.php; /\\exemplo.com -> index.php; https://exemplo.com/ -> index.php; javascript:alert(1) -> index.php"
+  },
+  {
+   "caso": "CT41",
+   "nome": "RNF06 com mídias mistas (18 imagens + 2 vídeos), na cópia local",
+   "aprovado": true,
+   "detalhes": "18 imagens + 2 vídeos (imagens 3840x2160 e 2732x1536, 6.17 MB; vídeo de 10,7 s); PDF de 10 páginas gerado em 0.08–0.10 s (3 exportações, servidor local); vídeos aparecem com link e QR code; tempo da cópia local, não da hospedagem"
+  },
+  {
+   "caso": "CT42",
+   "nome": "Telas em 390 px de largura (emulação de dispositivo do Chrome, não aparelho físico)",
+   "aprovado": true,
+   "detalhes": "sem rolagem horizontal em: lista (390/390 px), novo relatório (390/390 px), detalhe e envio de evidência (390/390 px), projetos (390/390 px), ambientes (390/390 px)"
+  }
+ ]
+}

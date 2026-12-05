@@ -1,0 +1,192 @@
+{
+ "data": "14/11/2026 13:14",
+ "base": "https://rets-tcc.alwaysdata.net",
+ "meta_s": 3,
+ "antes_6_relatorios": {
+  "sem filtro": {
+   "rodadas": [
+    {
+     "total_s": 0.622,
+     "kb": 5.5,
+     "mostrados": "6"
+    },
+    {
+     "total_s": 0.63,
+     "kb": 5.5,
+     "mostrados": "6"
+    },
+    {
+     "total_s": 0.628,
+     "kb": 5.5,
+     "mostrados": "6"
+    }
+   ],
+   "falhas_de_conexao": []
+  },
+  "texto \"formulário 4\"": {
+   "rodadas": [
+    {
+     "total_s": 0.634,
+     "kb": 3.0,
+     "mostrados": "0"
+    },
+    {
+     "total_s": 0.631,
+     "kb": 3.0,
+     "mostrados": "0"
+    },
+    {
+     "total_s": 0.642,
+     "kb": 3.0,
+     "mostrados": "0"
+    }
+   ],
+   "falhas_de_conexao": []
+  },
+  "severidade Alta": {
+   "rodadas": [
+    {
+     "total_s": 0.643,
+     "kb": 3.8,
+     "mostrados": "2"
+    },
+    {
+     "total_s": 0.613,
+     "kb": 3.8,
+     "mostrados": "2"
+    },
+    {
+     "total_s": 0.627,
+     "kb": 3.8,
+     "mostrados": "2"
+    }
+   ],
+   "falhas_de_conexao": []
+  }
+ },
+ "carga": {
+  "projeto": 6,
+  "total_relatorios": 506
+ },
+ "com_carga_tela": {
+  "sem filtro": {
+   "rodadas": [
+    {
+     "total_s": 1.437,
+     "kb": 233.6,
+     "mostrados": "506"
+    },
+    {
+     "total_s": 1.412,
+     "kb": 233.6,
+     "mostrados": "506"
+    },
+    {
+     "total_s": 1.407,
+     "kb": 233.6,
+     "mostrados": "506"
+    }
+   ],
+   "falhas_de_conexao": []
+  },
+  "texto \"formulário 4\"": {
+   "rodadas": [
+    {
+     "total_s": 1.029,
+     "kb": 53.7,
+     "mostrados": "111"
+    },
+    {
+     "total_s": 1.41,
+     "kb": 53.7,
+     "mostrados": "111"
+    },
+    {
+     "total_s": 1.013,
+     "kb": 53.7,
+     "mostrados": "111"
+    }
+   ],
+   "falhas_de_conexao": []
+  },
+  "severidade Alta": {
+   "rodadas": [
+    {
+     "total_s": 1.023,
+     "kb": 60.7,
+     "mostrados": "127"
+    },
+    {
+     "total_s": 1.006,
+     "kb": 60.7,
+     "mostrados": "127"
+    },
+    {
+     "total_s": 1.038,
+     "kb": 60.7,
+     "mostrados": "127"
+    }
+   ],
+   "falhas_de_conexao": []
+  },
+  "projeto + status Pendente": {
+   "rodadas": [
+    {
+     "total_s": 1.039,
+     "kb": 78.5,
+     "mostrados": "166"
+    },
+    {
+     "total_s": 1.028,
+     "kb": 78.5,
+     "mostrados": "166"
+    },
+    {
+     "total_s": 1.053,
+     "kb": 78.5,
+     "mostrados": "166"
+    }
+   ],
+   "falhas_de_conexao": []
+  }
+ },
+ "com_carga_consulta_servidor_ms": {
+  "sem filtro": {
+   "linhas": 506,
+   "ms": [
+    7,
+    5.2,
+    4.6
+   ]
+  },
+  "texto \"formulário 4\"": {
+   "linhas": 111,
+   "ms": [
+    2.6,
+    3.1,
+    3.8
+   ]
+  },
+  "severidade Alta": {
+   "linhas": 127,
+   "ms": [
+    2.5,
+    2.4,
+    2.5
+   ]
+  },
+  "projeto + status Pendente": {
+   "linhas": 166,
+   "ms": [
+    2.8,
+    2.9,
+    2.5
+   ]
+  }
+ },
+ "limpeza": {
+  "apagados": 500,
+  "total_relatorios": 6
+ },
+ "observacao": "Base medida com 6 relatórios depois da limpeza. Numa primeira execução, uma resposta da lista com 506 relatórios chegou incompleta (IncompleteRead, 229 KB de 239 KB); repetida 3 vezes com curl e 12 vezes pelo script, veio completa em todas: tratada como queda pontual de conexão, não como defeito."
+}

@@ -1,0 +1,13 @@
+{
+ "data": "05/12/2026 12:05",
+ "base": "http://localhost:8000",
+ "commit": "f402b3a",
+ "casos": [
+  {
+   "caso": "CT43",
+   "nome": "RF11: editar e remover ambiente pela tela",
+   "aprovado": true,
+   "detalhes": "ambiente 3 criado; formulário de edição veio preenchido: True; depois de salvar, a lista mostra os novos valores e não o antigo: True; ambiente sem relatório removido: True"
+  }
+ ]
+}

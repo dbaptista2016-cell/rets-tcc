@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CT31 &lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;&quot;&gt;&lt;img src=x onerror=alert(1)&gt; — RETS</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div>
+            <div class="marca">
+                <p class="marca-nome">RETS</p>
+                <p class="marca-sub">Relatórios de Evidências</p>
+            </div>
+            <nav class="menu">
+                                    <a href="index.php" class="ativo">Relatórios</a>
+                                    <a href="projetos.php" class="">Projetos</a>
+                                    <a href="ambientes.php" class="">Ambientes</a>
+                            </nav>
+        </div>
+        <div class="usuario">
+            <p class="usuario-nome">Analista de QA (demo)</p>
+            <p class="usuario-email">qa@rets.app</p>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="848ae11b7d16ec7a5db2d515be61dd7b4942fc55da806769859aa0d4e4d507ff">                <button type="submit" class="btn-sair">Sair</button>
+            </form>
+        </div>
+    </aside>
+    <main class="conteudo">
+        <div class="container">
+                <a href="index.php" class="voltar">← Voltar</a>
+
+<div class="cabecalho cabecalho-topo">
+    <div>
+        <div class="badges">
+            <span class="badge badge-verde">Baixa</span>            <span class="badge badge-cinza">Pendente</span>        </div>
+        <h1>CT31 &lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;&quot;&gt;&lt;img src=x onerror=alert(1)&gt;</h1>
+        <p class="subtitulo">
+            CT-banca &lt;b&gt;negrito&lt;/b&gt; 05-12 ·
+            macOS Sonoma · Safari 17 ·
+            05/12/2026 11:53 · por Analista de QA (demo)        </p>
+                    <p class="descricao">&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;&quot;&gt;&lt;img src=x onerror=alert(1)&gt;</p>
+                            <p class="descricao"><strong>Pré-condições:</strong> Seta → ok ✓ emoji 😀 euro € trema ü cedilha ç til ã</p>
+            </div>
+    <div class="botoes">
+        <a href="relatorio_form.php?id=31" class="btn btn-contorno">Editar</a>
+        <a href="exportar_pdf.php?id=31" class="btn btn-primario">Exportar PDF</a>
+        <form method="post" onsubmit="return confirm('Excluir este relatório, com todos os passos e evidências?');">
+            <input type="hidden" name="csrf" value="848ae11b7d16ec7a5db2d515be61dd7b4942fc55da806769859aa0d4e4d507ff">            <input type="hidden" name="acao" value="excluir_relatorio">
+            <button type="submit" class="btn btn-perigo">Excluir</button>
+        </form>
+    </div>
+</div>
+
+<section class="secao">
+    <h2>Passos de reprodução</h2>
+    <div class="pilha">
+                    <div class="card passo">
+                <div class="passo-topo">
+                    <p class="passo-acao">1. &lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;&quot;&gt;&lt;img src=x onerror=alert(1)&gt;</p>
+                    <div class="passo-controles">
+                        <form method="post">
+                            <input type="hidden" name="csrf" value="848ae11b7d16ec7a5db2d515be61dd7b4942fc55da806769859aa0d4e4d507ff">                            <input type="hidden" name="acao" value="status_passo">
+                            <input type="hidden" name="passo_id" value="54">
+                            <select name="status_passo" class="input input-pequeno status-falha" onchange="this.form.submit()" aria-label="Status do passo 1">
+                                                                    <option >Não executado</option>
+                                                                    <option >Sucesso</option>
+                                                                    <option selected>Falha</option>
+                                                                    <option >Bloqueado</option>
+                                                            </select>
+                            <noscript><button type="submit" class="link-acao">Salvar</button></noscript>
+                        </form>
+                        <form method="post">
+                            <input type="hidden" name="csrf" value="848ae11b7d16ec7a5db2d515be61dd7b4942fc55da806769859aa0d4e4d507ff">                            <input type="hidden" name="acao" value="remover_passo">
+                            <input type="hidden" name="passo_id" value="54">
+                            <button type="submit" class="link-acao link-perigo">Remover</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="duas-colunas">
+                    <p class="resultado resultado-esperado"><strong>Esperado:</strong> Seta → ok ✓ emoji 😀 euro € trema ü cedilha ç til ã</p>
+                    <p class="resultado resultado-obtido status-falha"><strong>Obtido:</strong> obtido</p>
+                </div>
+                            </div>
+                    </div>
+
+    <form method="post" class="card form-passo">
+        <input type="hidden" name="csrf" value="848ae11b7d16ec7a5db2d515be61dd7b4942fc55da806769859aa0d4e4d507ff">        <input type="hidden" name="acao" value="adicionar_passo">
+        <input name="acao_passo" placeholder="Ação realizada" required class="input">
+        <input name="resultado_esperado" placeholder="Resultado esperado" class="input">
+        <input name="resultado_obtido" placeholder="Resultado obtido" class="input">
+        <select name="status_passo" class="input" aria-label="Status do passo">
+                            <option>Não executado</option>
+                            <option>Sucesso</option>
+                            <option>Falha</option>
+                            <option>Bloqueado</option>
+                    </select>
+        <button type="submit" class="btn btn-suave form-passo-botao">+ Adicionar passo</button>
+    </form>
+</section>
+
+<section class="secao">
+    <h2>Evidências gerais</h2>
+    <p class="dica">Evidências do relatório como um todo. As anexadas a um passo aparecem dentro do passo, acima.</p>
+    <div class="grade-cards">
+                            <p class="vazio vazio-pequeno grade-inteira">Nenhuma evidência geral anexada.</p>
+            </div>
+
+    <form method="post" enctype="multipart/form-data" class="card form-evidencia">
+        <input type="hidden" name="csrf" value="848ae11b7d16ec7a5db2d515be61dd7b4942fc55da806769859aa0d4e4d507ff">        <input type="hidden" name="acao" value="enviar_evidencia">
+        <div class="form-evidencia-linha">
+            <input name="legenda" placeholder="Legenda desta evidência (opcional)" maxlength="255" class="input">
+            <select name="passo_id" class="input" aria-label="Anexar a">
+                <option value="">Geral (relatório)</option>
+                                    <option value="54">Passo 1</option>
+                            </select>
+            <input type="file" name="arquivo" required accept="image/png,image/jpeg,video/mp4" class="input-arquivo">
+            <button type="submit" class="btn btn-primario">Enviar</button>
+        </div>
+        <p class="dica">Imagens (PNG/JPG) até 10 MB, vídeos (MP4) até 100 MB.</p>
+    </form>
+</section>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+    

@@ -1,0 +1,28 @@
+Teste de restauração — 05/12/2026 11:44 — commit f402b3a
+== 1. backup
+Exportando o banco...
+Copiando storage/evidencias...
+Uso do espaço na hospedagem:
+  arquivos (home): 15M
+  evidencias:      13M
+  banco:           0.2M
+Backup salvo em /c/Users/Daniel Baptista/RETS-backups/2026-12-05:
+total 3.7M
+-rw-r--r-- 1 Daniel Baptista 197121 5.0K Dec  5 11:44 banco.sql.gz
+-rw-r--r-- 1 Daniel Baptista 197121 3.7M Dec  5 11:44 storage.tar.gz
+== 2. produção
+== 3. restauração
+-- contagem por tabela (produção | restaurado)
+usuarios	2	usuarios	2
+projetos	5	projetos	5
+ambientes	8	ambientes	8
+relatorios	7	relatorios	7
+passos	11	passos	11
+evidencias	12	evidencias	12
+contagens: IGUAIS
+-- arquivos de evidência: 19 na produção, 19 restaurados
+MD5 de todos os arquivos: IGUAIS
+== 4. RETS sobre a cópia restaurada
+PDF do relat�rio 6 exportado da c�pia restaurada: HTTP 200, 2 p�ginas, 4 imagens
+t�tulo presente: True
+Base rets_restauro e pasta temporária apagadas.

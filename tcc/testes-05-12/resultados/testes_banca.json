@@ -1,0 +1,51 @@
+{
+ "data": "05/12/2026 11:53",
+ "base": "http://localhost:8000",
+ "commit": "f402b3a",
+ "relatorio_teste_apagado": true,
+ "projeto_teste_id": 10,
+ "casos": [
+  {
+   "caso": "CT28",
+   "nome": "Login com senha incorreta e com tentativa de injeção no login",
+   "aprovado": true,
+   "detalhes": "senha errada: HTTP 200, mensagem genérica, sem sessão; e-mail \"' OR 1=1 -- \": HTTP 200, recusado"
+  },
+  {
+   "caso": "CT29",
+   "nome": "Acesso após sair (sessão encerrada) e sem login",
+   "aprovado": true,
+   "detalhes": "após logout: 302 -> login.php; cookie de sessão anterior (rets_sessao) reaproveitado: 302; arquivo.php sem login: 302; exportar_pdf.php sem login: 302"
+  },
+  {
+   "caso": "CT30",
+   "nome": "Formulário enviado sem token CSRF, com token falso e com token de outra sessão",
+   "aprovado": true,
+   "detalhes": "HTTP 400/400/400; nenhum projeto gravado"
+  },
+  {
+   "caso": "CT31",
+   "nome": "Script e HTML digitados em título, descrição, passo e projeto",
+   "aprovado": true,
+   "detalhes": "texto aparece literal (escapado com htmlspecialchars) na tela do relatório, na lista e em projetos; nenhuma tag <script>/<img> inserida no HTML"
+  },
+  {
+   "caso": "CT33",
+   "nome": "Caracteres especiais (seta, ✓, emoji, €, acentos) na tela e no PDF",
+   "aprovado": true,
+   "detalhes": "tela: igual ao digitado; PDF: \"Seta -> ok ? emoji ? euro € trema ü cedilha ç til ã\" (seta vira \"->\", ✓ e emoji viram \"?\", acentos e € preservados); o script do CT31 aparece como texto no PDF"
+  },
+  {
+   "caso": "CT34",
+   "nome": "Texto com bytes que não são UTF-8 válido (ex.: \"inv\\xe1lidos \\xff\\xfe\")",
+   "aprovado": true,
+   "detalhes": "gravado sem erro 500; cada byte inválido foi trocado por \"?\" (mb_scrub), sem aviso ao usuário"
+  },
+  {
+   "caso": "CT32",
+   "nome": "Injeção SQL nos filtros da lista",
+   "aprovado": true,
+   "detalhes": "5 relatórios sem filtro; busca de controle \"CT31\": 1 resultado; com cada carga: \"' OR '1'='1\": HTTP 200, 0 resultados; \"%' OR 1=1 -- \": HTTP 200, 0 resultados; \"x' UNION SELECT email,senha_hash FROM usuarios -- \": HTTP 200, 0 resultados; \"'; DROP TABLE passos; --\": HTTP 200, 0 resultados; 'filtros projeto/severidade/status': HTTP 200, 5 resultados; nos filtros de lista o valor inválido é descartado e a lista fica igual à sem filtro; nenhum hash de senha exposto; tabela passos intacta"
+  }
+ ]
+}
